@@ -55,6 +55,8 @@ public class MainVM : INotifyPropertyChanged
                 ? (Contact)_selectedContact.Clone()
                 : new Contact();
 
+            EditableContact.ValidateAll();
+
             OnPropertyChanged();
             UpdateStateProperties();
         }
@@ -120,7 +122,8 @@ public class MainVM : INotifyPropertyChanged
         AddCommand = new RelayCommand(_ => StartAdd(), _ => CanAdd);
         EditCommand = new RelayCommand(_ => StartEdit(), _ => CanEdit);
         RemoveCommand = new RelayCommand(_ => RemoveContact(), _ => CanRemove);
-        ApplyCommand = new RelayCommand(_ => ApplyChanges(), _ => IsEditMode);
+        ApplyCommand = new RelayCommand(_ => ApplyChanges(), _ => IsEditMode 
+            && EditableContact != null && !EditableContact.HasErrors);
     }
 
     /// <summary>
@@ -132,6 +135,8 @@ public class MainVM : INotifyPropertyChanged
         OnPropertyChanged(nameof(SelectedContact));
 
         EditableContact = new Contact();
+        EditableContact.ValidateAll();
+
         IsEditing = false;
         IsAdding = true;
     }
