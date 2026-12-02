@@ -1,9 +1,8 @@
 ﻿using System.Collections.ObjectModel;
-using System.IO;
 
 using Newtonsoft.Json;
 
-namespace View.Model.Services;
+namespace Model.Services;
 
 /// <summary>
 /// Сервис для сериализации и десериализации контактов в формат JSON.

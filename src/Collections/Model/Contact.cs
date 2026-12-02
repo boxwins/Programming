@@ -1,13 +1,14 @@
 ﻿using System.Collections;
 using System.ComponentModel;
-using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
+
+using CommunityToolkit.Mvvm.ComponentModel;
 
 using Newtonsoft.Json;
 
-namespace View.Model;
+namespace Model;
 
-public class Contact : INotifyPropertyChanged, INotifyDataErrorInfo, ICloneable
+public class Contact : ObservableObject, INotifyDataErrorInfo, ICloneable
 {
     private readonly Dictionary<string, List<string>> _errors = new Dictionary<string, List<string>>();
     private string _name;
@@ -22,11 +23,9 @@ public class Contact : INotifyPropertyChanged, INotifyDataErrorInfo, ICloneable
         get => _name;
         set
         {
-            if (_name != value)
+            if (SetProperty(ref _name, value))
             {
-                _name = value;
                 ValidateName();
-                OnPropertyChanged();
             }
         }
     }
@@ -39,11 +38,9 @@ public class Contact : INotifyPropertyChanged, INotifyDataErrorInfo, ICloneable
         get => _phoneNumber;
         set
         {
-            if (_phoneNumber != value)
+            if (SetProperty(ref _phoneNumber, value))
             {
-                _phoneNumber = value;
                 ValidatePhoneNumber();
-                OnPropertyChanged();
             }
         }
     }
@@ -56,11 +53,9 @@ public class Contact : INotifyPropertyChanged, INotifyDataErrorInfo, ICloneable
         get => _email;
         set
         {
-            if (_email != value)
+            if (SetProperty(ref _email, value))
             {
-                _email = value;
                 ValidateEmail();
-                OnPropertyChanged();
             }
         }
     }
@@ -71,13 +66,17 @@ public class Contact : INotifyPropertyChanged, INotifyDataErrorInfo, ICloneable
     public event PropertyChangedEventHandler PropertyChanged;
     public event EventHandler<DataErrorsChangedEventArgs> ErrorsChanged;
 
-    public Contact() { }
+    public Contact() 
+    {
+        ValidateAll();
+    }
 
     public Contact(string name, string phoneNumber, string email)
     {
         Name = name;
         PhoneNumber = phoneNumber;
         Email = email;
+        ValidateAll();
     }
 
     /// <summary>
@@ -97,6 +96,7 @@ public class Contact : INotifyPropertyChanged, INotifyDataErrorInfo, ICloneable
     /// </summary>
     public void ValidateAll()
     {
+        _errors.Clear();
         ValidateName();
         ValidatePhoneNumber();
         ValidateEmail();
@@ -191,11 +191,6 @@ public class Contact : INotifyPropertyChanged, INotifyDataErrorInfo, ICloneable
     {
         ErrorsChanged?.Invoke(this, new DataErrorsChangedEventArgs(propertyName));
         OnPropertyChanged(nameof(HasErrors));
-    }
-
-    protected void OnPropertyChanged([CallerMemberName] string propertyName = null)
-    {
-        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
 
     public object Clone() => new Contact(Name, PhoneNumber, Email);

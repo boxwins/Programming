@@ -2,7 +2,7 @@
 using System.Windows;
 using System.Windows.Data;
 
-namespace View.ViewModel.Converters;
+namespace View.Converters;
 
 public class BoolToVisibilityConverter : IValueConverter
 {

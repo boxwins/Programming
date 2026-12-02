@@ -2,6 +2,7 @@
 
 using View.ViewModel;
 
+
 namespace View;
 /// <summary>
 /// Interaction logic for MainWindow.xaml

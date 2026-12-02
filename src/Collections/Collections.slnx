@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="Model/Model.csproj" Id="febf3f22-f9df-4783-bb76-79d6ef835476" />
   <Project Path="View/View.csproj" />
+  <Project Path="ViewModel/ViewModel.csproj" Id="c78a5754-e2f3-49ea-ac8f-3bee027a61a8" />
 </Solution>
