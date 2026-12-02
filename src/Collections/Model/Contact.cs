@@ -63,7 +63,6 @@ public class Contact : ObservableObject, INotifyDataErrorInfo, ICloneable
     [JsonIgnore]
     public bool HasErrors => _errors.Any();
 
-    public event PropertyChangedEventHandler PropertyChanged;
     public event EventHandler<DataErrorsChangedEventArgs> ErrorsChanged;
 
     public Contact() 

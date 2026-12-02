@@ -165,6 +165,9 @@ public partial class MainVM : ObservableObject
             SelectedContact = Contacts[Contacts.Count - 1];
     }
 
+    /// <summary>
+    /// Возвращает true если можно применить изменения, иначе false.
+    /// </summary>
     private bool CanApply() => IsEditMode && EditableContact != null && !EditableContact.HasErrors;
 
     /// <summary>
